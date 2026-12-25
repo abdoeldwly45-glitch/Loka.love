@@ -2,39 +2,115 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Loka ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>في سما معمولة لينا إحنا الاتنين</title>
 <style>
-body{margin:0;font-family:Arial;background:linear-gradient(#7a0000,#c40000,#ff1a1a);color:#fff;text-align:center}
-.card{background:rgba(255,255,255,.15);margin:20px;padding:25px;border-radius:25px}
-input{padding:15px;border-radius:15px;border:0;width:80%;text-align:center;font-size:18px}
-button{margin-top:15px;padding:15px 30px;border:0;border-radius:20px;background:#fff;color:#c40000;font-size:18px;font-weight:bold}
-.hidden{display:none}.heart{font-size:70px}
-img{width:90%;border-radius:20px;margin:10px}
-.count{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.count div{background:#fff;color:#c40000;padding:15px;border-radius:15px;min-width:60px;font-weight:bold}
+*{box-sizing:border-box;font-family:Tahoma,Arial}
+body{margin:0;min-height:100vh;background:linear-gradient(#0b1035,#24164d 60%,#5b2a5e);color:#fff;text-align:center;overflow-x:hidden}
+.screen{padding:45px 20px}
+h1{font-weight:normal;line-height:1.7}
+.moon{font-size:75px;margin:25px}
+input{width:85%;max-width:340px;padding:16px;border:0;border-radius:30px;text-align:center;font-size:18px;outline:none}
+button{margin-top:18px;padding:14px 35px;border:0;border-radius:30px;background:#f3c969;font-size:18px;cursor:pointer}
+#sky{display:none}
+#count{font-size:18px}
+#stars{position:relative;width:340px;height:330px;margin:20px auto}
+svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:1s}
+polygon{fill:rgba(150,30,70,.55);stroke:#f3c969;stroke-width:2}
+.star{position:absolute;font-size:42px;color:#777da8;cursor:pointer;transform:translate(-50%,-50%);transition:.3s}
+.star.on{color:#ffd35c;text-shadow:0 0 18px #ffd35c;transform:translate(-50%,-50%) scale(1.15)}
+#msg{min-height:65px;font-size:21px;line-height:1.7;padding:0 15px}
+#final{display:none;font-size:28px;line-height:1.7}
+.small{font-size:17px}
 </style>
 </head>
 <body>
-<div id="lock" class="card">
-<div class="heart">❤️</div>
-<h1>أهلاً يا Loka</h1>
-<p>اكتبي الباسورد يروحي</p>
-<input id="pass" placeholder="الباسورد">
-<br><button onclick="openSite()">افتحي قلبي ❤️</button>
+
+<div class="screen" id="lock">
+<h1>في سما معمولة<br>لينا إحنا الاتنين</h1>
+<div class="moon">🌙</div>
+<input id="pass" type="tel" placeholder="الباسورد">
+<br>
+<button onclick="openSky()">افتح السما</button>
 <p id="err"></p>
 </div>
-<div id="site" class="hidden">
-<div class="card"><h1>إلى أجمل حاجة في حياتي ❤️</h1><p>يا Loka، انتي مش بس حبيبتي، انتي راحتي وضحكتي وكل دنيتي. ربنا يخليكي ليا على طول.</p></div>
-<div class="card"><h2>ذكرياتنا 📸</h2><img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800"><p>I Love You ❤️</p><img src="https://images.unsplash.com/photo-1494774157365-9e04c6720e47?w=800"><p>انتي عمري كله</p></div>
-<div class="card"><h2>أغانينا 🎵</h2><p>🎵 يا بنت الإيه - تامر حسني</p><p>🎵 بحبك انت - تامر حسني</p><p>🎵 عمري ابتدا - تامر حسني</p><p>🎵 كل حاجة بينا - تامر حسني</p></div>
-<div class="card"><h2>حكايتنا بدأت من هنا ❤️</h2><p>2/10/2025</p><div class="count"><div><span id="y">0</span><br>سنة</div><div><span id="mo">0</span><br>شهر</div><div><span id="d">0</span><br>يوم</div><div><span id="h">0</span><br>ساعة</div><div><span id="mi">0</span><br>دقيقة</div><div><span id="s">0</span><br>ثانية</div></div></div>
-<div class="card"><h2>آخر مفاجأة ليكي 💌</h2><p>بحبك ❤️ I Love You ❤️ Je t'aime ❤️ Te amo</p><h1>بحبك يا Loka للأبد ❤️</h1></div>
+
+<div class="screen" id="sky">
+<h1>نوّر نجومنا</h1>
+<div id="count">0 من 10</div>
+
+<div id="stars">
+<svg id="heart" viewBox="0 0 340 330">
+<polygon points="75,55 130,35 170,80 215,35 270,55 305,125 245,215 170,295 95,215 35,125"/>
+</svg>
 </div>
+
+<div id="msg">دوس على أي نجمة</div>
+
+<div id="final">
+من بين كل النجوم،<br>اخترتك إنت ❤️
+<p class="small">سنة 2027 لينا سوا؟</p>
+<button onclick="yes()">أكيد</button>
+<button onclick="yes()">طبعًا</button>
+</div>
+</div>
+
 <script>
-function openSite(){if(document.getElementById('pass').value.trim()=="21/5/2007"){document.getElementById('lock').style.display='none';document.getElementById('site').classList.remove('hidden')}else{document.getElementById('err').innerText='الباسورد غلط يروحي، جربي تاني ❤️'}}
-let start=new Date("2025-10-02T00:00:00");
-setInterval(()=>{let sec=Math.floor((new Date()-start)/1000);document.getElementById('s').innerText=sec%60;document.getElementById('mi').innerText=Math.floor(sec/60)%60;document.getElementById('h').innerText=Math.floor(sec/3600)%24;let days=Math.floor(sec/86400);document.getElementById('y').innerText=Math.floor(days/365);document.getElementById('mo').innerText=Math.floor((days%365)/30);document.getElementById('d').innerText=(days%365)%30},1000);
+const password="2027";
+
+const messages=[
+"أول مرة اتكلمنا، ماكنتش أعرف إنك هتبقى يومي كله",
+"ضحكتك بتصلّح أي يوم وحش",
+"بحب إنك فاكر تفاصيلي الصغيرة",
+"حتى سكوتنا سوا حلو",
+"إنت أول حد عايز أحكيله",
+"معاك بحس إني في بيتي",
+"خناقاتنا بتخلص، وإحنا لأ",
+"لسه بفرح لما اسمك يظهر على موبايلي",
+"عايز أعمل معاك ذكريات أكتر",
+"ولو الزمن رجع، هختارك تاني"
+];
+
+const pos=[
+[75,55],[130,35],[170,80],[215,35],[270,55],
+[305,125],[245,215],[170,295],[95,215],[35,125]
+];
+
+let done=0;
+const box=document.getElementById("stars");
+
+pos.forEach((p,i)=>{
+ let s=document.createElement("div");
+ s.className="star";
+ s.textContent="★";
+ s.style.left=p[0]+"px";
+ s.style.top=p[1]+"px";
+ s.onclick=()=>{
+   if(s.classList.contains("on"))return;
+   s.classList.add("on");
+   done++;
+   document.getElementById("count").textContent=done+" من 10";
+   document.getElementById("msg").textContent=messages[done-1];
+   if(done===10){
+     document.getElementById("heart").style.opacity=1;
+     document.getElementById("final").style.display="block";
+   }
+ };
+ box.appendChild(s);
+});
+
+function openSky(){
+ if(document.getElementById("pass").value===password){
+   document.getElementById("lock").style.display="none";
+   document.getElementById("sky").style.display="block";
+ }else{
+   document.getElementById("err").textContent="الباسورد غلط، جرب تاني ❤️";
+ }
+}
+
+function yes(){
+ document.getElementById("final").innerHTML="كل سنة وإحنا سوا ❤️";
+}
 </script>
 </body>
 </html>
